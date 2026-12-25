@@ -4,6 +4,10 @@ All notable changes to this plugin. Versions follow semver; the registry in `mch
 
 ## Unreleased
 
+**A cloud passes.** `sim.cloud` (seconds) shades the sun for a while and gives the day
+its sky back: production, daylight and solar gains dip and return. For the showroom's
+"un nuage passe".
+
 **The pool, on the arbiter.** The fixture's pool recipe ran fixed windows on the grid
 and left the heat pump heating on its own: both showed "outside arbitration". It now
 runs the pump on surplus, the heat pump through its setpoint on surplus (10 °C
