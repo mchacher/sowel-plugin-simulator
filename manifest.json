@@ -7,7 +7,7 @@
   "icon": "House",
   "repo": "mchacher/sowel-plugin-simulator",
   "author": "mchacher",
-  "sowelVersion": ">=1.68.0",
+  "sowelVersion": ">=1.109.0",
   "settings": [
     {
       "key": "seed",

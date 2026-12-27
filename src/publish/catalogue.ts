@@ -165,7 +165,7 @@ function declarationFor(
       };
     case "relay":
       return {
-        data: [{ key: "state", type: "boolean", category: "light_state" }],
+        data: [{ key: "state", type: "boolean", category: "on_off_state" }],
         orders: [{ key: "state", type: "boolean", category: "light_toggle" }],
         powerSource: "mains",
       };
@@ -180,7 +180,7 @@ function declarationFor(
         data: keys.map((key) => ({
           key,
           type: "boolean" as const,
-          category: "light_state" as const,
+          category: "on_off_state" as const,
         })),
         orders: keys.map((key) => ({
           key,
@@ -193,7 +193,7 @@ function declarationFor(
     case "dimmer":
       return {
         data: [
-          { key: "state", type: "boolean", category: "light_state" },
+          { key: "state", type: "boolean", category: "on_off_state" },
           {
             key: "brightness",
             type: "number",
@@ -242,7 +242,7 @@ function declarationFor(
       };
     case "valve":
       return {
-        data: [{ key: "state", type: "boolean", category: "light_state" }, battery],
+        data: [{ key: "state", type: "boolean", category: "on_off_state" }, battery],
         orders: [{ key: "state", type: "boolean", category: "light_toggle" }],
         // An irrigation valve in a garden has no mains next to it.
         powerSource: "battery",
@@ -253,11 +253,9 @@ function declarationFor(
           { key: "temperature", type: "number", category: "temperature", unit: "°C" },
           { key: "setpoint", type: "number", category: "setpoint", unit: "°C" },
           // Spec 176/177: the boolean run state binds under the `state` alias,
-          // which `light_state` maps to directly. Declaring it under `power`
-          // works too, but only because the core rescues that case for a
-          // Panasonic that got there first (issue #901) — a greenfield plugin
-          // has no reason to need rescuing.
-          { key: "state", type: "boolean", category: "light_state" },
+          // which `on_off_state` maps to directly (core spec 264). `power` is
+          // watts, never a boolean.
+          { key: "state", type: "boolean", category: "on_off_state" },
           {
             key: "operationMode",
             type: "enum",
@@ -296,7 +294,7 @@ function declarationFor(
         // `state` is the pilot wire's relay: on = eco, off = comfort. `heating` is
         // the radiator's run state, published so a viewer can show it warm.
         data: [
-          { key: "state", type: "boolean", category: "light_state" },
+          { key: "state", type: "boolean", category: "on_off_state" },
           { key: "heating", type: "boolean", category: "generic" },
         ],
         orders: [{ key: "state", type: "boolean", category: "light_toggle" }],
@@ -320,7 +318,7 @@ function declarationFor(
           { key: "setpoint", type: "number", category: "pool_temperature_setpoint", unit: "°C" },
           // Whether the unit is actually running. The model knows; the card shows
           // it; and without it the fixture's own state binding has nowhere to go.
-          { key: "state", type: "boolean", category: "light_state" },
+          { key: "state", type: "boolean", category: "on_off_state" },
         ],
         orders: [
           {

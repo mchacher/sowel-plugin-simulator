@@ -55,12 +55,16 @@ const ALIAS_MIGRATIONS: Record<string, string> = { power: "state" };
  * both of them the plugin's own correction rather than a rename:
  *
  * - `power` on a boolean reading is a thermostat's run state, and it belongs under
- *   `light_state` (spec 176, core issue #901).
+ *   `on_off_state` (spec 176, core issue #901).
  * - `generic` is where the real integrations still put the operating mode, because
  *   core issue #922 has not landed. The simulator declares the proper
  *   `operation_mode`, so the binding survives by its alias instead.
  */
-const DATA_CATEGORY_MIGRATIONS: Record<string, string> = { power: "light_state" };
+const DATA_CATEGORY_MIGRATIONS: Record<string, string> = { power: "on_off_state" };
+
+/** A fixture taken before Sowel 1.109.0 has the former name of on/off (core spec 264). */
+const currentCategory = (category: string | undefined) =>
+  category === "light_state" ? "on_off_state" : category;
 
 const DETERMINISTIC_NAMESPACE = "sowel-demo-fixture";
 
@@ -295,7 +299,7 @@ function mergeInto(
  * **Pass two** places what is left, most specific first:
  *
  * 1. the **migrated category** — a thermostat's boolean `power` is its run state
- *    and belongs under `light_state` (spec 176, core issue #901);
+ *    and belongs under `on_off_state` (spec 176, core issue #901);
  * 2. the **category** — how `ext_temperature` finds the outdoor module while
  *    `temperature` keeps the indoor one: the categories differ, the keys do not;
  * 3. the **alias as a key** — recovers what the real integrations still file under
@@ -329,7 +333,7 @@ function repoint(
       equipmentId: binding.equipment_id as string,
       alias: binding.alias as string,
       key: old?.key as string | undefined,
-      category: (old?.category as string | undefined) ?? undefined,
+      category: currentCategory((old?.category as string | undefined) ?? undefined),
     };
   };
 

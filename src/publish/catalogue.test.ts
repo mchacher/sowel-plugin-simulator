@@ -94,11 +94,10 @@ describe("the categories the core actually keys off", () => {
     expect(orderOf("thermostat", "setpoint")?.category).toBe("set_setpoint");
   });
 
-  it("puts the thermostat's run state under light_state, not under power", () => {
-    // Spec 176: the boolean run state binds under the `state` alias. Declaring a
-    // boolean under `power` also works, but only because the core rescues that
-    // case for a Panasonic that got there first (issue #901).
-    expect(dataOf("thermostat", "state")?.category).toBe("light_state");
+  it("puts the thermostat's run state under on_off_state, not under power", () => {
+    // Core specs 176 and 264: on or off is one category on any equipment, bound
+    // under the `state` alias. `power` is watts.
+    expect(dataOf("thermostat", "state")?.category).toBe("on_off_state");
     expect(dataOf("thermostat", "state")?.type).toBe("boolean");
     expect(declarationOf("thermostat").data.find((d) => d.category === "power")).toBeUndefined();
     expect(orderOf("thermostat", "power")?.category).toBe("toggle_power");
