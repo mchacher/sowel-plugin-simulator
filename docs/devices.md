@@ -59,13 +59,13 @@ are `single`, `double`, `hold`.
 
 | Archetype           | Readings                                                                  | Orders                                                                                                        |
 | ------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Relay / light       | `state` → `light_state`, boolean                                          | `state` → `light_toggle`, boolean                                                                             |
-| Multi-channel relay | `power1` … `power4` → `light_state`, boolean                              | same keys → `light_toggle`                                                                                    |
-| Dimmable light      | `state` → `light_state`; `brightness` → `light_brightness`, number, 0–254 | `state` → `light_toggle`; `brightness` → `set_brightness`, min 0, max 254                                     |
+| Relay / light       | `state` → `on_off_state`, boolean                                          | `state` → `light_toggle`, boolean                                                                             |
+| Multi-channel relay | `power1` … `power4` → `on_off_state`, boolean                              | same keys → `light_toggle`                                                                                    |
+| Dimmable light      | `state` → `on_off_state`; `brightness` → `light_brightness`, number, 0–254 | `state` → `light_toggle`; `brightness` → `set_brightness`, min 0, max 254                                     |
 | Shutter             | `position` → `shutter_position`, number, `%`, 0–100                       | `position` → `set_shutter_position`, min 0, max 100; `state` → `shutter_move`, enum `["OPEN","CLOSE","STOP"]` |
 | Pool cover          | the same points as a shutter                                              | the same orders                                                                                               |
 | Gate                | `R1` → `gate_state`, boolean                                              | `R1` → `gate_trigger`                                                                                         |
-| Water valve         | `state` → `light_state`, boolean                                          | `state` → `light_toggle`                                                                                      |
+| Water valve         | `state` → `on_off_state`, boolean                                          | `state` → `light_toggle`                                                                                      |
 
 **On/off is a boolean everywhere.** In the field it has no single shape: a Zigbee relay
 is a boolean carrying its own wire values `ON` / `OFF`, a Tasmota relay is an enum of
@@ -96,18 +96,17 @@ That is what makes closing it at dusk an energy decision rather than a tidy one.
 
 | Archetype                    | Readings                                                                                                                                                                                           | Orders                                                                                                        |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Heat pump / thermostat       | `temperature` → `temperature`, `°C`; `setpoint` → `setpoint`, `°C`; `state` → `light_state`, boolean; `operationMode` → `operation_mode`, enum; `outsideTemperature` → `temperature_outdoor`, `°C` | `power` → `toggle_power`; `setpoint` → `set_setpoint`, min 16, max 30; `operationMode` → `set_operation_mode` |
+| Heat pump / thermostat       | `temperature` → `temperature`, `°C`; `setpoint` → `setpoint`, `°C`; `state` → `on_off_state`, boolean; `operationMode` → `operation_mode`, enum; `outsideTemperature` → `temperature_outdoor`, `°C` | `power` → `toggle_power`; `setpoint` → `set_setpoint`, min 16, max 30; `operationMode` → `set_operation_mode` |
 | Pool heat pump               | `water_temperature` → `pool_water_temperature`, `°C`; `outdoor_temperature` → `temperature_outdoor`; `setpoint` → `pool_temperature_setpoint`                                                      | `setpoint` → `set_pool_temperature_setpoint`, min 10, max 30                                                  |
-| Electric heater (pilot wire) | `state` → `light_state`, boolean — the pilot wire's relay: `true` = eco, `false` = comfort; `heating` → `generic`, boolean — whether it is emitting                                                | `state` → `light_toggle`                                                                                      |
+| Electric heater (pilot wire) | `state` → `on_off_state`, boolean — the pilot wire's relay: `true` = eco, `false` = comfort; `heating` → `generic`, boolean — whether it is emitting                                                | `state` → `light_toggle`                                                                                      |
 
 **The run state does not go under `power`.** Core spec 176 binds a thermostat's boolean
 run state to the same `state` alias every relay-style equipment uses, because on a
 submetered unit the `power` alias is the wattage read from a clamp — and
 `UNIQUE(equipment_id, alias)` means whichever binds first evicts the other, which is
 how a real heat pump lost its on/off ([core issue #901](https://github.com/mchacher/sowel/issues/901)).
-Declaring the boolean under category `power` does work, but only because the core
-rescues that case for the plugin that got there first. `light_state` maps to the
-`state` alias directly, and a greenfield plugin has no reason to need rescuing.
+On or off is `on_off_state` on every equipment (core spec 264), which binds under the
+`state` alias directly; `power` is watts.
 
 `operationMode` takes the core's closed vocabulary: `auto`, `heat`, `cool`, `dry`,
 `fan`, `off` — and declares only the modes the simulated unit actually has. A mode a

@@ -200,7 +200,7 @@ export function buildAdditions(
             equipment_id: equipmentId,
             device_data_id: stableId(`data:${deviceId}:${entry.key}`),
             alias:
-              solar && entry.category === "light_state"
+              solar && entry.category === "on_off_state"
                 ? SOLAR_STATE_ALIAS
                 : aliasFor(entry.key, entry.category),
             historize: null,
@@ -232,7 +232,7 @@ export function buildAdditions(
  */
 function aliasFor(key: string, category: string | undefined): string {
   const byCategory: Record<string, string> = {
-    light_state: "state",
+    on_off_state: "state",
     light_toggle: "state",
     light_brightness: "brightness",
     set_brightness: "brightness",
