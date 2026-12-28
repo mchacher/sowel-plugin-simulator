@@ -166,7 +166,7 @@ function declarationFor(
     case "relay":
       return {
         data: [{ key: "state", type: "boolean", category: "on_off_state" }],
-        orders: [{ key: "state", type: "boolean", category: "light_toggle" }],
+        orders: [{ key: "state", type: "boolean", category: "toggle_power" }],
         powerSource: "mains",
       };
     case "relay_4ch": {
@@ -185,7 +185,7 @@ function declarationFor(
         orders: keys.map((key) => ({
           key,
           type: "boolean" as const,
-          category: "light_toggle" as const,
+          category: "toggle_power" as const,
         })),
         powerSource: "mains",
       };
@@ -201,7 +201,7 @@ function declarationFor(
           },
         ],
         orders: [
-          { key: "state", type: "boolean", category: "light_toggle" },
+          { key: "state", type: "boolean", category: "toggle_power" },
           {
             key: "brightness",
             type: "number",
@@ -243,7 +243,7 @@ function declarationFor(
     case "valve":
       return {
         data: [{ key: "state", type: "boolean", category: "on_off_state" }, battery],
-        orders: [{ key: "state", type: "boolean", category: "light_toggle" }],
+        orders: [{ key: "state", type: "boolean", category: "toggle_power" }],
         // An irrigation valve in a garden has no mains next to it.
         powerSource: "battery",
       };
@@ -297,7 +297,7 @@ function declarationFor(
           { key: "state", type: "boolean", category: "on_off_state" },
           { key: "heating", type: "boolean", category: "generic" },
         ],
-        orders: [{ key: "state", type: "boolean", category: "light_toggle" }],
+        orders: [{ key: "state", type: "boolean", category: "toggle_power" }],
         powerSource: "mains",
       };
     case "pool_heat_pump":

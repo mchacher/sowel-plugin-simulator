@@ -57,15 +57,15 @@ are `single`, `double`, `hold`.
 
 ### Actuators
 
-| Archetype           | Readings                                                                  | Orders                                                                                                        |
-| ------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Relay / light       | `state` → `on_off_state`, boolean                                          | `state` → `light_toggle`, boolean                                                                             |
-| Multi-channel relay | `power1` … `power4` → `on_off_state`, boolean                              | same keys → `light_toggle`                                                                                    |
-| Dimmable light      | `state` → `on_off_state`; `brightness` → `light_brightness`, number, 0–254 | `state` → `light_toggle`; `brightness` → `set_brightness`, min 0, max 254                                     |
-| Shutter             | `position` → `shutter_position`, number, `%`, 0–100                       | `position` → `set_shutter_position`, min 0, max 100; `state` → `shutter_move`, enum `["OPEN","CLOSE","STOP"]` |
-| Pool cover          | the same points as a shutter                                              | the same orders                                                                                               |
-| Gate                | `R1` → `gate_state`, boolean                                              | `R1` → `gate_trigger`                                                                                         |
-| Water valve         | `state` → `on_off_state`, boolean                                          | `state` → `light_toggle`                                                                                      |
+| Archetype           | Readings                                                                   | Orders                                                                                                        |
+| ------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Relay / light       | `state` → `on_off_state`, boolean                                          | `state` → `toggle_power`, boolean                                                                             |
+| Multi-channel relay | `power1` … `power4` → `on_off_state`, boolean                              | same keys → `toggle_power`                                                                                    |
+| Dimmable light      | `state` → `on_off_state`; `brightness` → `light_brightness`, number, 0–254 | `state` → `toggle_power`; `brightness` → `set_brightness`, min 0, max 254                                     |
+| Shutter             | `position` → `shutter_position`, number, `%`, 0–100                        | `position` → `set_shutter_position`, min 0, max 100; `state` → `shutter_move`, enum `["OPEN","CLOSE","STOP"]` |
+| Pool cover          | the same points as a shutter                                               | the same orders                                                                                               |
+| Gate                | `R1` → `gate_state`, boolean                                               | `R1` → `gate_trigger`                                                                                         |
+| Water valve         | `state` → `on_off_state`, boolean                                          | `state` → `toggle_power`                                                                                      |
 
 **On/off is a boolean everywhere.** In the field it has no single shape: a Zigbee relay
 is a boolean carrying its own wire values `ON` / `OFF`, a Tasmota relay is an enum of
@@ -94,11 +94,11 @@ That is what makes closing it at dusk an energy decision rather than a tidy one.
 
 ### Climate
 
-| Archetype                    | Readings                                                                                                                                                                                           | Orders                                                                                                        |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Archetype                    | Readings                                                                                                                                                                                            | Orders                                                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Heat pump / thermostat       | `temperature` → `temperature`, `°C`; `setpoint` → `setpoint`, `°C`; `state` → `on_off_state`, boolean; `operationMode` → `operation_mode`, enum; `outsideTemperature` → `temperature_outdoor`, `°C` | `power` → `toggle_power`; `setpoint` → `set_setpoint`, min 16, max 30; `operationMode` → `set_operation_mode` |
-| Pool heat pump               | `water_temperature` → `pool_water_temperature`, `°C`; `outdoor_temperature` → `temperature_outdoor`; `setpoint` → `pool_temperature_setpoint`                                                      | `setpoint` → `set_pool_temperature_setpoint`, min 10, max 30                                                  |
-| Electric heater (pilot wire) | `state` → `on_off_state`, boolean — the pilot wire's relay: `true` = eco, `false` = comfort; `heating` → `generic`, boolean — whether it is emitting                                                | `state` → `light_toggle`                                                                                      |
+| Pool heat pump               | `water_temperature` → `pool_water_temperature`, `°C`; `outdoor_temperature` → `temperature_outdoor`; `setpoint` → `pool_temperature_setpoint`                                                       | `setpoint` → `set_pool_temperature_setpoint`, min 10, max 30                                                  |
+| Electric heater (pilot wire) | `state` → `on_off_state`, boolean — the pilot wire's relay: `true` = eco, `false` = comfort; `heating` → `generic`, boolean — whether it is emitting                                                | `state` → `toggle_power`                                                                                      |
 
 **The run state does not go under `power`.** Core spec 176 binds a thermostat's boolean
 run state to the same `state` alias every relay-style equipment uses, because on a

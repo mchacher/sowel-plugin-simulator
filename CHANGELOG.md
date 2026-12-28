@@ -5,8 +5,8 @@ All notable changes to this plugin. Versions follow semver; the registry in `mch
 ## Unreleased
 
 **One on/off category.** Lamps, relays, heaters and the thermostat's run state are
-published as `on_off_state`, the single name of Sowel 1.109.0 (core spec 264), which
-this version therefore requires.
+published as `on_off_state`, and switched by `toggle_power`: the single names of Sowel
+1.109.0 (core spec 264), which this version therefore requires.
 
 **A cloud passes.** `sim.cloud` (seconds) shades the sun for a while and gives the day
 its sky back: production, daylight and solar gains dip and return. For the showroom's
