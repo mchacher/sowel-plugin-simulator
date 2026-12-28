@@ -66,6 +66,7 @@ const CATEGORY_DEFAULTS_ON = new Set([
   "temperature",
   "temperature_outdoor",
   "temperature_device",
+  "temperature_water",
   "humidity",
   "humidity_outdoor",
   "pressure",

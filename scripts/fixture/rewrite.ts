@@ -62,9 +62,17 @@ const ALIAS_MIGRATIONS: Record<string, string> = { power: "state" };
  */
 const DATA_CATEGORY_MIGRATIONS: Record<string, string> = { power: "on_off_state" };
 
-/** A fixture taken before Sowel 1.109.0 has the former name of on/off (core spec 264). */
+/** Names of a fixture taken on an older Sowel, up to 1.110.0 (core specs 264 and 271). */
+const FORMER_CATEGORIES: Record<string, string> = {
+  light_state: "on_off_state",
+  // A gate's relay: the simulator declares no gate that says where it is.
+  gate_state: "on_off_state",
+  pool_water_temperature: "temperature_water",
+  pool_temperature_setpoint: "setpoint",
+  set_pool_temperature_setpoint: "set_setpoint",
+};
 const currentCategory = (category: string | undefined) =>
-  category === "light_state" ? "on_off_state" : category;
+  category === undefined ? undefined : (FORMER_CATEGORIES[category] ?? category);
 
 const DETERMINISTIC_NAMESPACE = "sowel-demo-fixture";
 
