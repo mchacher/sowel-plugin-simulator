@@ -2,7 +2,7 @@
 
 All notable changes to this plugin. Versions follow semver; the registry in `mchacher/sowel` carries the SHA256 of each released tarball.
 
-## Unreleased
+## v0.5.0
 
 **One on/off category.** Lamps, relays, heaters and the thermostat's run state are
 published as `on_off_state`, and switched by `toggle_power`: the single names of Sowel
