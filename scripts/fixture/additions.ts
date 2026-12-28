@@ -214,7 +214,7 @@ export function buildAdditions(
             equipment_id: equipmentId,
             device_order_id: stableId(`order:${deviceId}:${order.key}`),
             alias:
-              solar && order.category === "light_toggle"
+              solar && order.category === "toggle_power"
                 ? SOLAR_ALIAS
                 : aliasFor(order.key, order.category),
           }),
@@ -233,7 +233,8 @@ export function buildAdditions(
 function aliasFor(key: string, category: string | undefined): string {
   const byCategory: Record<string, string> = {
     on_off_state: "state",
-    light_toggle: "state",
+    // A thermostat's on/off order keeps its contract alias, `power`.
+    toggle_power: key === "power" ? "power" : "state",
     light_brightness: "brightness",
     set_brightness: "brightness",
     shutter_position: "position",
