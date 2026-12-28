@@ -36,6 +36,7 @@ const DEADBAND: Record<string, number> = {
   temperature: 0.2,
   temperature_outdoor: 0.2,
   temperature_device: 0.2,
+  temperature_water: 0.2,
   humidity: 1.0,
   humidity_outdoor: 1.0,
   luminosity: 0.05,

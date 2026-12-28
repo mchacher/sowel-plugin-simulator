@@ -150,12 +150,20 @@ describe("the categories the core actually keys off", () => {
     }
   });
 
-  it("gives the pool its own categories rather than reusing the house's", () => {
+  it("tells a pool heat pump by its water: a setpoint, and no room temperature", () => {
+    // Core spec 271: the pool has no categories of its own any more.
     const pool = declarationOf("pool_heat_pump");
-    expect(pool.data.find((d) => d.key === "water_temperature")?.category).toBe(
-      "pool_water_temperature",
-    );
-    expect(pool.orders[0].category).toBe("set_pool_temperature_setpoint");
+    const category = (key: string) => pool.data.find((d) => d.key === key)?.category;
+    expect(category("water_temperature")).toBe("temperature_water");
+    expect(category("setpoint")).toBe("setpoint");
+    expect(pool.data.some((d) => d.category === "temperature")).toBe(false);
+    expect(pool.orders[0].category).toBe("set_setpoint");
+  });
+
+  it("reads a gate's relay as on or off, and triggers the gate with it", () => {
+    const gate = declarationOf("gate");
+    expect(gate.data).toEqual([{ key: "R1", type: "boolean", category: "on_off_state" }]);
+    expect(gate.orders).toEqual([{ key: "R1", type: "boolean", category: "gate_trigger" }]);
   });
 
   it("starts the forecast tomorrow: there is no day 0", () => {

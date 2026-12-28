@@ -236,7 +236,7 @@ function declarationFor(
       };
     case "gate":
       return {
-        data: [{ key: "R1", type: "boolean", category: "gate_state" }],
+        data: [{ key: "R1", type: "boolean", category: "on_off_state" }],
         orders: [{ key: "R1", type: "boolean", category: "gate_trigger" }],
         powerSource: "mains",
       };
@@ -306,7 +306,7 @@ function declarationFor(
           {
             key: "water_temperature",
             type: "number",
-            category: "pool_water_temperature",
+            category: "temperature_water",
             unit: "°C",
           },
           {
@@ -315,7 +315,7 @@ function declarationFor(
             category: "temperature_outdoor",
             unit: "°C",
           },
-          { key: "setpoint", type: "number", category: "pool_temperature_setpoint", unit: "°C" },
+          { key: "setpoint", type: "number", category: "setpoint", unit: "°C" },
           // Whether the unit is actually running. The model knows; the card shows
           // it; and without it the fixture's own state binding has nowhere to go.
           { key: "state", type: "boolean", category: "on_off_state" },
@@ -324,7 +324,7 @@ function declarationFor(
           {
             key: "setpoint",
             type: "number",
-            category: "set_pool_temperature_setpoint",
+            category: "set_setpoint",
             min: 10,
             max: 30,
             unit: "°C",
