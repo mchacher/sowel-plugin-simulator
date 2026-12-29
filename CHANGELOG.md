@@ -2,6 +2,13 @@
 
 All notable changes to this plugin. Versions follow semver; the registry in `mchacher/sowel` carries the SHA256 of each released tarball.
 
+## v0.6.0
+
+**The categories of Sowel 1.110.0** (core spec 271), which this version therefore requires.
+
+The pool heat pump publishes its water as `temperature_water` and its setpoint as `setpoint`, and the gate's relay says `on_off_state`. Keys do not change. The replayed history now records the water of the pool, as Sowel does. The demo house (`demo-fr.zip`) carries the new names, and its builder still reads a
+backup of an older Sowel.
+
 ## v0.5.0
 
 **One on/off category.** Lamps, relays, heaters and the thermostat's run state are
